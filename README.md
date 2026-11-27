@@ -44,3 +44,21 @@ rm ~/.config/systemd/user/main-fast-forward.service ~/.config/systemd/user/main-
 rm -r ~/.config/main-fast-forward
 systemctl --user daemon-reload
 ```
+
+## Back up a video directory to a NAS (Linux/systemd user)
+
+```bash
+bash scripts/ubuntu/video-backup/video-backup.sh --src ~/Videos
+```
+
+Installs `cifs-utils`, prompts once for SMB credentials (stored root-only at `/etc/smb-credentials-truenas`), adds a single `/etc/fstab` automount for `truenas-scale:/general` at `/mnt/truenas`, then installs `~/.local/bin/video-backup` and an hourly systemd user timer. Only files older than 60 minutes are copied. After a successful run, those files are removed from the source once the destination copy matches in size and mtime; files still being recorded stay untouched. The destination is an append-only archive, so deleting files locally does not delete them on the NAS. The job refuses to run unless the destination is a mounted cifs share, so an unmounted share can never cause local files to be pruned.
+
+Change the age threshold in `~/.config/video-backup/config` (`MIN_AGE_MINUTES`) and the schedule in `~/.config/systemd/user/video-backup.timer`. Check the schedule with `systemctl --user list-timers video-backup.timer`, run once with `systemctl --user start video-backup.service`, and read results with `journalctl --user -u video-backup.service`. To uninstall:
+
+```bash
+systemctl --user disable --now video-backup.timer
+rm ~/.config/systemd/user/video-backup.{service,timer} ~/.local/bin/video-backup
+rm -r ~/.config/video-backup
+sudo nano /etc/fstab   # remove the "homelab-public: video-backup" entry
+systemctl --user daemon-reload
+```
