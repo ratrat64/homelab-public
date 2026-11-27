@@ -1,6 +1,6 @@
 $schema: https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
-#console_title_template: "{{ .Folder }}"
-console_title_template: '{{ if .Env.VPNCELL_PROFILE }}[vpncell: {{ .Env.VPNCELL_PROFILE }}] {{ end }}{{ .UserName }}@{{ .HostName }}'
+console_title_template: "{{ .Folder }}"
+#console_title_template: '{{ if .Env.VPNCELL_PROFILE }}[vpncell: {{ .Env.VPNCELL_PROFILE }}] {{ end }}{{ .UserName }}@{{ .HostName }}'
 version: 4
 var:
   CpuCores: 8.0
