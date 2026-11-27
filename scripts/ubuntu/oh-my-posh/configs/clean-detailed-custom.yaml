@@ -43,6 +43,13 @@ blocks:
         template: "   {{ round .PhysicalPercentUsed 0 }}%    {{ round (min 100 (mulf (divf 100.0 .Var.CpuCores) .Load1)) .Precision }}% "
         trailing_diamond: <transparent,#516BEB></>
         type: sysinfo
+      - background: "#ffffff"
+        foreground: "#011627"
+        leading_diamond: 
+        style: diamond
+        template: "{{ if .Env.VPNCELL_PROFILE }} 󰖂 {{ .Env.VPNCELL_PROFILE }} {{ end }}"
+        trailing_diamond: <transparent,#ffffff></>
+        type: text
       - background: "#575656"
         foreground: "#d6deeb"
         leading_diamond: 
